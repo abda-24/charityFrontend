@@ -1,0 +1,770 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "search": "Search",
+    "send": "Send",
+    "back": "Back",
+    "login": "Sign In",
+    "logout": "Sign Out",
+    "register": "Register",
+    "profile": "Profile",
+    "dashboard": "Dashboard",
+    "home": "Home",
+    "noData": "No data available",
+    "loadError": "Failed to load data, please try again.",
+    "user": "User",
+    "now": "Now"
+  },
+  "brand": {
+    "name": "Khayr Platform",
+    "fullName": "Khayr Charity & Volunteering",
+    "sidebarName": "Khayr Platform",
+    "tagline": "The leading charity and volunteering platform in the region"
+  },
+  "lang": {
+    "toggle": "العربية",
+    "current": "English"
+  },
+  "nav": {
+    "home": "Home",
+    "campaigns": "Campaigns",
+    "impact": "Our Impact",
+    "volunteer": "Volunteer",
+    "login": "Sign In",
+    "dashboard": "Dashboard",
+    "logout": "Sign Out",
+    "menu": "Menu"
+  },
+  "chat": {
+    "title": "Khayr Assistant",
+    "subtitle": "Powered by AI",
+    "fabAriaLabel": "Open AI Assistant",
+    "windowAriaLabel": "Chat window with assistant",
+    "emptyQuestion": "How can I help you?",
+    "emptyDescription": "Ask about donations, volunteering, or anything about the platform.",
+    "loadingHistory": "Loading conversation...",
+    "inputPlaceholder": "Type your message...",
+    "inputAriaLabel": "Message text",
+    "send": "Send",
+    "newConversation": "New Conversation",
+    "minimize": "Minimize",
+    "expand": "Expand",
+    "close": "Close",
+    "dismissAlert": "Dismiss",
+    "notDelivered": "Not delivered",
+    "overLimit": "Exceeded the limit ({{count}} characters)",
+    "copy": "Copy",
+    "copied": "Copied",
+    "helpfulResponse": "Helpful response",
+    "unhelpfulResponse": "Unhelpful response",
+    "suggestedActions": "Suggested actions",
+    "aiMessageAriaLabel": "AI assistant message",
+    "login": {
+      "dialogAriaLabel": "Login Required",
+      "title": "Khayr Assistant",
+      "prompt": "Sign in to use the AI assistant",
+      "description": "The assistant is only available to registered users.",
+      "button": "Sign In",
+      "fabAriaLabel": "Sign in to use the AI assistant",
+      "fabTitle": "Sign in to use the AI assistant"
+    },
+    "errors": {
+      "loadHistory": "Failed to load previous conversation",
+      "sendFailed": "Failed to send message",
+      "generic": "Something went wrong, please try again"
+    }
+  },
+  "logout": {
+    "title": "Sign Out",
+    "confirmWithName": "Are you sure you want to sign out, {{name}}?",
+    "confirm": "Are you sure you want to sign out of your account?",
+    "note": "You will need to sign in again to access your dashboard and donations.",
+    "cancel": "Cancel",
+    "button": "Sign Out",
+    "success": "Signed out successfully"
+  },
+  "userMenu": {
+    "accountMenu": "Account menu",
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "history": "History",
+    "logout": "Sign Out"
+  },
+  "sidebar": {
+    "user": {
+      "title": "Volunteer & Donor Portal",
+      "home": "Home",
+      "volunteer": "Volunteer Opportunities",
+      "donor": "Donation Board",
+      "history": "Activity Log"
+    },
+    "admin": {
+      "title": "Admin Dashboard",
+      "overview": "Overview",
+      "users": "User Management",
+      "createOrg": "Add Campaign",
+      "requests": "Beneficiary Requests",
+      "volunteers": "Volunteer Log",
+      "transactions": "Transaction Log",
+      "reports": "Smart Reports"
+    },
+    "beneficiary": {
+      "title": "Beneficiary Portal",
+      "home": "Home",
+      "history": "My Previous Requests"
+    },
+    "organization": {
+      "title": "Organizations Portal",
+      "home": "Home",
+      "history": "Campaign Requests"
+    },
+    "roles": {
+      "admin": "System Admin",
+      "user": "Volunteer",
+      "organization": "Charity Organization",
+      "beneficiary": "Beneficiary"
+    }
+  },
+  "footer": {
+    "tagline": "A platform connecting donors, volunteers and beneficiaries in one place, creating real and lasting impact together.",
+    "quickLinks": "Quick Links",
+    "allCampaigns": "All Campaigns",
+    "volunteerOpp": "Volunteer Opportunities",
+    "loginLink": "Sign In",
+    "homepageLink": "Homepage",
+    "contactUs": "Contact Us",
+    "newsletter": "Subscribe to our newsletter",
+    "emailPlaceholder": "Your email",
+    "address": "Cairo, Arab Republic of Egypt",
+    "rights": "© {{year}} Khayr Charity & Volunteering — All rights reserved.",
+    "madeWith": "Made with",
+    "forCommunity": "for the community",
+    "privacy": "Privacy Policy",
+    "terms": "Terms and Conditions"
+  },
+  "home": {
+    "hero": {
+      "badge": "The leading charity and volunteering platform in the region",
+      "headline1": "Together We Create Hope",
+      "headline2": "And Change Lives",
+      "sub": "Join more than <strong>12,000</strong> volunteers and donors. Give generously, volunteer sincerely, and be part of the change the world deserves.",
+      "ctaCampaigns": "Discover Campaigns",
+      "ctaVolunteer": "Start Volunteering",
+      "trustCount": "<strong>12,000+</strong> volunteers trust our platform",
+      "scrollHint": "Discover more"
+    },
+    "stats": {
+      "donations": "EGP Donations",
+      "beneficiaries": "Beneficiary",
+      "volunteers": "Active Volunteer",
+      "opportunities": "Volunteer Opportunity"
+    },
+    "campaigns": {
+      "urgentBadge": "Urgent — campaigns need your support now",
+      "heading": "Campaigns That Need Your Support",
+      "subheading": "Every donation makes a real difference in someone's life. Contribute now and be part of the impact.",
+      "viewAll": "View All Campaigns",
+      "target": "Goal: {{amount}} EGP",
+      "donate": "Donate Now",
+      "urgencyNear": "Almost complete",
+      "urgencyOngoing": "Ongoing",
+      "urgencyNeeded": "Needs your help",
+      "general": "General"
+    },
+    "impact": {
+      "howLabel": "How change begins",
+      "howHeading1": "A journey that starts with one step,",
+      "howHeading2": "changing an entire life.",
+      "howBody": "We don't talk about numbers — we talk about a person who was alone and became surrounded, a child who was disconnected and returned to their school desk. Three simple, honest, and transparent steps that connect you to them.",
+      "trustLabel": "Our transparency, our commitment",
+      "trustHeading1": "Trust built on numbers",
+      "trustHeading2": "you can verify.",
+      "trustBody": "We believe giving deserves complete clarity. So we subject every operation to review and open our records to everyone — because transparency is not a slogan, it's a daily practice.",
+      "verifiedBy": "Trusted by",
+      "quoteText": "When transparency is a daily practice and not just a slogan, giving transforms from an obligation into a culture, and from a moment into a habit.",
+      "quoteName": "Dr. Mona El-Sayed",
+      "quoteRole": "Executive Director"
+    },
+    "testimonials": {
+      "label": "Our Community's Voice",
+      "heading": "Messages from the Heart",
+      "sub": "Real words from donors and volunteers describing their experience with Khayr Platform."
+    },
+    "volunteerCta": {
+      "heading1": "Volunteer and Leave Your Mark",
+      "heading2": "In Others' Lives",
+      "body": "More than <strong>850 volunteer opportunities</strong> are waiting for you. Choose what suits you and start your real impact journey today.",
+      "ctaBrowse": "Browse Volunteer Opportunities",
+      "ctaDashboard": "Dashboard",
+      "ctaRegister": "Register Now Free",
+      "trust": ["Completely free", "No commitment", "Immediate impact", "100% transparent"]
+    },
+    "fallbackCampaigns": [
+      {
+        "title": "Village Orphan Sponsorship",
+        "description": "Providing comprehensive educational and healthcare for orphans in remote areas far from service centers.",
+        "category": "Relief"
+      },
+      {
+        "title": "Vision Restoration Surgery",
+        "description": "Performing cataract removal surgeries to restore sight for elderly individuals who cannot afford the costs.",
+        "category": "Health"
+      },
+      {
+        "title": "Skills Development Center",
+        "description": "Equipping a center to train youth in modern technical skills and empowering them in the digital job market.",
+        "category": "Development"
+      }
+    ],
+    "steps": [
+      {
+        "num": "01",
+        "title": "Find a Cause That Touches Your Heart",
+        "body": "Browse campaigns born from real need — a child dreaming of learning, a mother waiting for medicine, a family seeking shelter. Read their stories, see their faces, and choose the cause that stays with you each morning.",
+        "proof": "+850 field-verified campaigns",
+        "proofIcon": "fact_check",
+        "caption": "\"Village Orphan Sponsorship\" — ongoing now",
+        "imageAlt": "Children smiling from a sponsorship initiative"
+      },
+      {
+        "num": "02",
+        "title": "Contribute What You Can — Money or Time",
+        "body": "No gift is too small. Donate as much as your heart allows, or give an hour of your time to a volunteering opportunity that suits you. Every step you take has a transparent record telling you where it went, when it arrived, and who benefited.",
+        "proof": "Every transaction linked to a receipt and report",
+        "proofIcon": "receipt_long",
+        "caption": "Volunteers at the Professional Development Center",
+        "imageAlt": "Hands joined in volunteer work"
+      },
+      {
+        "num": "03",
+        "title": "Live the Impact, Don't Just Hear About It",
+        "body": "We send you photo and video updates from the field. You'll know the name of the child whose education you supported, and read a message from the family your warmth reached. These aren't reports — they're real human connections.",
+        "proof": "Monthly reports with photos and testimonials",
+        "proofIcon": "auto_stories",
+        "caption": "Thank you message from \"Vision Restoration\" campaign",
+        "imageAlt": "Children holding thank you signs"
+      }
+    ],
+    "trustPillars": [
+      {
+        "eyebrow": "Full reach",
+        "metric": "100%",
+        "label": "of your donation reaches those in need",
+        "detail": "Operating costs are covered by our sponsors — not your donations."
+      },
+      {
+        "eyebrow": "Independent audit",
+        "metric": "Every 3 months",
+        "label": "a certified accounting firm audits our records",
+        "detail": "Audit reports are published in full for the public, without exceptions."
+      },
+      {
+        "eyebrow": "Verified partners",
+        "metric": "+120",
+        "label": "partner organizations with official records",
+        "detail": "Every organization undergoes a field inspection and annual review before acceptance."
+      }
+    ],
+    "partners": ["Social Solidarity Authority", "Red Crescent", "Food Bank", "Misr El Kheir", "Resala"],
+    "testimonials": [
+      {
+        "quote": "I never imagined that a small contribution would bring a smile back to a child's face. Khayr Platform let me see my impact with my own eyes.",
+        "name": "Sara Mahmoud",
+        "role": "Donor since 2022"
+      },
+      {
+        "quote": "Volunteering through the platform changed my perspective on life. I saw the change happen by my own hands and drawn through their smiles.",
+        "name": "Khaled Abdel Rahman",
+        "role": "Field Volunteer"
+      },
+      {
+        "quote": "Transparency and credibility are what set Khayr Platform apart. I trust that every pound I donate reaches those who deserve it.",
+        "name": "Noura Hassan",
+        "role": "Recurring Donor"
+      }
+    ]
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all as read",
+    "none": "No new notifications"
+  },
+  "mainLayout": {
+    "profileAlt": "Profile picture",
+    "profileLink": "Profile",
+    "dashboardLink": "Dashboard",
+    "homeLink": "Homepage"
+  },
+  "roles": {
+    "admin": "Admin",
+    "user": "User",
+    "beneficiary": "Beneficiary",
+    "organization": "Organization"
+  },
+  "login": {
+    "title": "Welcome Back",
+    "subtitle": "Sign in to continue",
+    "loginTitle": "Sign In",
+    "loginSub": "Welcome back. Spread kindness, make an impact.",
+    "email": "Email",
+    "password": "Password",
+    "emailPlaceholder": "name@example.com",
+    "passwordPlaceholder": "Password",
+    "forgotPassword": "Forgot password?",
+    "submit": "Sign In",
+    "submitLogin": "Sign In",
+    "loadingLogin": "Signing in...",
+    "loading": "Signing in...",
+    "googleBtn": "Sign in with Google",
+    "googleContinue": "Continue with Google",
+    "orContinueVia": "Or continue via",
+    "noAccount": "Don't have an account?",
+    "register": "Register now",
+    "orDivider": "or",
+    "registerTitle": "Create Account",
+    "registerSub": "Welcome to the community. Complete your details below.",
+    "registerSubtitle": "Create a new account",
+    "fullName": "Full Name",
+    "fullNamePlaceholder": "Ahmed Al-Mohsen",
+    "phone": "Phone Number",
+    "phonePlaceholder": "+20 10 0000 0000",
+    "passwordMinHint": "At least 8 characters",
+    "confirmPassword": "Confirm Password",
+    "confirmPasswordPlaceholder": "Re-enter password",
+    "role": "Account Type",
+    "roleUser": "Donor / Volunteer",
+    "roleBeneficiary": "Beneficiary",
+    "registerSubmit": "Create Account",
+    "registerLoading": "Creating...",
+    "haveAccount": "Already have an account?",
+    "backToLogin": "Sign In",
+    "backLink": "Back to Sign In",
+    "brand": {
+      "headline1": "Together We Create",
+      "headline2": "Hope",
+      "sub": "Join thousands of donors and volunteers making a daily difference in people's lives.",
+      "quote": "Giving is not just charity — it's an investment in humanity and offering hope to those who need it.",
+      "quoteAuthor": "Khayr Platform",
+      "quoteCommunity": "Community of Giving",
+      "stat1v": "45K+",
+      "stat1l": "Beneficiaries",
+      "stat2v": "12K+",
+      "stat2l": "Volunteers",
+      "stat3v": "850+",
+      "stat3l": "Campaigns"
+    },
+    "forgot": {
+      "title": "Recover Password",
+      "sub": "Enter your email and we will send you a recovery code.",
+      "submit": "Send Recovery Code",
+      "loading": "Sending..."
+    },
+    "otp": {
+      "title": "Verification Code",
+      "sent": "A 6-digit code has been sent to",
+      "emailFallback": "your email",
+      "submit": "Verify Code",
+      "loading": "Verifying...",
+      "noCode": "Did not receive the code?",
+      "resendAfter": "Resend after {{count}}s",
+      "resend": "Resend Code"
+    },
+    "reset": {
+      "title": "New Password",
+      "sub": "Choose a strong password to protect your account.",
+      "newPassword": "New Password",
+      "submit": "Save Password",
+      "loading": "Saving..."
+    },
+    "validation": {
+      "emailRequired": "Email is required",
+      "passwordRequired": "Password is required",
+      "fullNameRequired": "Full name is required",
+      "phoneRequired": "Phone number is required",
+      "passwordMin": "Password must be at least 8 characters",
+      "passwordMatch": "Passwords do not match"
+    },
+    "notify": {
+      "loginSuccess": "Welcome! Signed in successfully",
+      "googleLoginFailed": "Google sign in failed. Please register manually.",
+      "googleRegisterSuccess": "Account created and signed in!",
+      "googleError": "Error connecting to Google",
+      "registerSuccess": "Account created! Check your email",
+      "forgotSuccess": "Recovery code sent to your email",
+      "otpIncomplete": "Please enter the full verification code (6 digits)",
+      "otpVerifiedRegister": "Account verified! You can sign in now",
+      "otpVerifiedPassword": "Code verified",
+      "resendSuccess": "Code resent",
+      "resendFailed": "Resend failed",
+      "resetSuccess": "Password changed successfully! Sign in now",
+      "loginFailed": "Sign in failed. Check your credentials.",
+      "registerFailed": "Failed to create account. Please try again.",
+      "forgotFailed": "Failed to send recovery code. Check your email.",
+      "otpFailed": "Verification code is incorrect or expired",
+      "resetFailed": "Failed to change password. Please try again."
+    },
+    "errors": {
+      "email": "Email is required",
+      "emailInvalid": "Invalid email address",
+      "password": "Password is required",
+      "passwordMin": "Password must be at least 8 characters",
+      "fullName": "Full name is required",
+      "passwordMatch": "Passwords do not match",
+      "generic": "An error occurred, please try again"
+    },
+    "success": "Welcome! Redirecting..."
+  },
+  "profile": {
+    "title": "Profile",
+    "subtitle": "Manage your personal information",
+    "fullName": "Full Name",
+    "email": "Email",
+    "phone": "Phone Number",
+    "save": "Save Changes",
+    "saving": "Saving...",
+    "saved": "Saved successfully",
+    "uploadPhoto": "Upload Photo",
+    "changePhoto": "Change Photo",
+    "unsavedChanges": "You have unsaved changes",
+    "discardChanges": "Discard Changes",
+    "keepEditing": "Keep Editing",
+    "errors": {
+      "nameRequired": "Full name is required",
+      "nameMin": "Name must be at least 2 characters",
+      "emailInvalid": "Invalid email address",
+      "phoneInvalid": "Invalid phone number",
+      "loadFailed": "Failed to load profile data.",
+      "saveFailed": "Failed to save changes.",
+      "changePasswordFailed": "Failed to change password."
+    },
+    "validation": {
+      "nameLength": "Name must be between 3 and 60 characters.",
+      "phoneInvalid": "Invalid mobile number. Example: 01012345678",
+      "currentPasswordRequired": "Current password is required.",
+      "newPasswordMin": "New password must be at least 8 characters.",
+      "newPasswordChars": "Must contain letters and numbers.",
+      "newPasswordSame": "New password must be different from the current one.",
+      "passwordMatch": "Passwords do not match.",
+      "invalidFile": "Invalid file.",
+      "unsupportedFormat": "Unsupported format. Use JPG, PNG or WebP.",
+      "fileTooLarge": "Image size must not exceed 3MB."
+    }
+  },
+  "campaigns": {
+    "title": "Campaigns",
+    "listHeading": "All Charity Campaigns",
+    "listSubheading": "Browse our charity campaigns and help make a difference for those in need.",
+    "urgentNow": "Campaigns that need your support now",
+    "search": "Search campaigns...",
+    "filter": "Filter",
+    "all": "All",
+    "active": "Active",
+    "completed": "Completed",
+    "loadMore": "Load More",
+    "noResults": "No matching campaigns found",
+    "noCampaigns": "No campaigns found",
+    "tryDifferent": "Try changing the search term or category",
+    "showAll": "View All Campaigns",
+    "donate": "Donate Now",
+    "target": "Goal",
+    "progress": "Progress",
+    "daysLeft": "days left",
+    "currency": "EGP",
+    "resultCount": "{{count}} campaign",
+    "inCategory": "in category \"{{category}}\"",
+    "forQuery": "for \"{{query}}\"",
+    "categories": {
+      "all": "All",
+      "relief": "Relief",
+      "health": "Health",
+      "education": "Education",
+      "development": "Development",
+      "environment": "Environment",
+      "orphans": "Orphans",
+      "general": "General"
+    },
+    "detail": {
+      "donate": "Donate Now",
+      "share": "Share",
+      "shareBtn": "Share Campaign",
+      "shareCopied": "Campaign link copied",
+      "back": "Back",
+      "backToCampaigns": "Back to Campaigns",
+      "goal": "Financial Goal",
+      "raised": "Raised",
+      "donors": "donor",
+      "donorsCount": "{{count}} donor",
+      "daysLeft": "days left",
+      "daysLeftCount": "{{count}} days left",
+      "about": "About the Campaign",
+      "updates": "Updates",
+      "comments": "Comments",
+      "commentPlaceholder": "Write a comment...",
+      "sendComment": "Send",
+      "sendingComment": "Sending...",
+      "loginToComment": "Sign in to add a comment",
+      "noComments": "Be the first to comment on this campaign.",
+      "donationHistory": "Donation History",
+      "anonymous": "Good Samaritan",
+      "donorFallback": "Donor",
+      "volunteerFallback": "Volunteer",
+      "completed": "completed",
+      "loginToDonate": "Sign in to donate",
+      "noAccount": "Don't have an account?",
+      "registerFree": "Register free",
+      "notFound": "Campaign not found.",
+      "loadError": "Failed to load campaign. Please try again.",
+      "donateTitle": "Donate Now",
+      "forCampaign": "for campaign",
+      "amountLabel": "Amount (EGP)",
+      "customAmount": "Or enter a custom amount",
+      "anonymousToggle": "Donate anonymously",
+      "anonymousNote": "Your name will not appear in the donors list",
+      "fullNameLabel": "Full Name *",
+      "fullNamePlaceholder": "Your full name",
+      "emailLabel": "Email",
+      "phoneLabel": "Phone Number",
+      "messageLabel": "Message (optional)",
+      "messagePlaceholder": "Share a word of support...",
+      "donateAmountBtn": "Donate {{amount}} EGP",
+      "securePayment": "All transactions are encrypted and secure",
+      "amountInvalid": "Please enter a valid amount",
+      "nameRequired": "Please enter your name",
+      "donationSuccess": "Thank you! You donated {{amount}} EGP to \"{{campaign}}\"",
+      "donationFailed": "Failed to complete donation",
+      "amount": "Amount",
+      "amountPlaceholder": "Enter amount",
+      "submitDonation": "Complete Donation",
+      "processingDonation": "Processing donation...",
+      "thankYou": "Thank you for your donation!",
+      "thankYouMsg": "Your donation will make a real difference."
+    }
+  },
+  "volunteer": {
+    "title": "Volunteer Opportunities",
+    "search": "Search opportunities...",
+    "apply": "Apply Now",
+    "applied": "Applied",
+    "skills": "Required Skills",
+    "location": "Location",
+    "duration": "Duration",
+    "myApplications": "My Applications",
+    "noOpportunities": "No volunteer opportunities available right now",
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    }
+  },
+  "donor": {
+    "title": "Donation Board",
+    "myDonations": "My Donations",
+    "totalDonated": "Total Donated",
+    "campaigns": "Supported Campaigns",
+    "receipts": "Receipts",
+    "viewReceipt": "View Receipt"
+  },
+  "history": {
+    "title": "Activity Log",
+    "donations": "Donations",
+    "volunteering": "Volunteering",
+    "date": "Date",
+    "amount": "Amount",
+    "campaign": "Campaign",
+    "status": "Status",
+    "noHistory": "No activity history yet"
+  },
+  "admin": {
+    "overview": {
+      "title": "Overview",
+      "totalDonations": "Total Donations",
+      "totalUsers": "Total Users",
+      "pendingRequests": "Pending Requests",
+      "activeVolunteers": "Active Volunteers",
+      "recentActivity": "Recent Activity",
+      "donationTrend": "Donation Trend",
+      "currency": "EGP"
+    },
+    "users": {
+      "title": "User Management",
+      "search": "Search users...",
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "status": "Status",
+      "actions": "Actions",
+      "active": "Active",
+      "inactive": "Inactive",
+      "block": "Block",
+      "unblock": "Unblock",
+      "delete": "Delete",
+      "confirmDelete": "Are you sure you want to delete this user?",
+      "confirmBlock": "Are you sure you want to block this user?"
+    },
+    "createOrg": {
+      "title": "Add Campaign / Organization",
+      "orgName": "Organization Name",
+      "campaignTitle": "Campaign Title",
+      "description": "Description",
+      "target": "Target Amount",
+      "submit": "Create",
+      "submitting": "Creating...",
+      "success": "Created successfully"
+    },
+    "requests": {
+      "title": "Beneficiary Requests",
+      "approve": "Approve",
+      "reject": "Reject",
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "name": "Name",
+      "date": "Date",
+      "details": "Details"
+    },
+    "volunteers": {
+      "title": "Volunteer Log",
+      "name": "Name",
+      "activity": "Activity",
+      "hours": "Hours",
+      "date": "Date",
+      "status": "Status"
+    },
+    "transactions": {
+      "title": "Transaction Log",
+      "id": "Transaction ID",
+      "donor": "Donor",
+      "campaign": "Campaign",
+      "amount": "Amount",
+      "date": "Date",
+      "status": "Status",
+      "currency": "EGP"
+    },
+    "reports": {
+      "title": "Smart Reports",
+      "export": "Export",
+      "period": "Time Period",
+      "generate": "Generate Report"
+    }
+  },
+  "beneficiary": {
+    "home": {
+      "title": "Beneficiary Dashboard",
+      "submitRequest": "Submit Request",
+      "myRequests": "My Requests"
+    },
+    "history": {
+      "title": "My Previous Requests",
+      "status": "Status",
+      "date": "Date",
+      "details": "Details",
+      "noRequests": "No previous requests"
+    }
+  },
+  "organization": {
+    "home": {
+      "title": "Organization Dashboard",
+      "campaigns": "My Campaigns",
+      "createCampaign": "Create Campaign"
+    },
+    "history": {
+      "title": "Campaign Requests",
+      "status": "Status",
+      "date": "Date",
+      "noHistory": "No requests yet"
+    }
+  },
+  "ui": {
+    "modal": {
+      "close": "Close"
+    },
+    "confirmDialog": {
+      "title": "Confirm Action",
+      "message": "Are you sure you want to proceed?",
+      "confirm": "Confirm",
+      "cancel": "Cancel"
+    },
+    "dataTable": {
+      "noData": "No data available",
+      "search": "Search...",
+      "rowsPerPage": "Rows per page",
+      "of": "of",
+      "page": "Page",
+      "prev": "Previous",
+      "next": "Next"
+    },
+    "emptyState": {
+      "title": "No data available"
+    },
+    "errorState": {
+      "title": "An error occurred",
+      "defaultMsg": "Failed to load data, please try again.",
+      "retry": "Retry"
+    }
+  },
+  "avatarUpload": {
+    "uploadPhoto": "Upload profile photo",
+    "changePhoto": "Change photo",
+    "removePhoto": "Remove photo",
+    "uploading": "Uploading...",
+    "dragDrop": "Drag and drop your photo or click to select from your device",
+    "sizeLimit": "JPG / PNG / WebP — up to 3MB",
+    "revert": "Revert to previous photo",
+    "profileImgAlt": "Profile photo"
+  },
+  "confirmLeave": {
+    "title": "Leave page?",
+    "unsavedTitle": "Unsaved Changes",
+    "message": "You have unsaved changes. Do you want to leave?",
+    "leave": "Leave",
+    "leaveWithout": "Leave Without Saving",
+    "stay": "Stay",
+    "stayOnPage": "Stay on Page"
+  },
+  "campaignCard": {
+    "defaultTitle": "Charity Campaign",
+    "defaultDesc": "Help support this campaign.",
+    "defaultCategory": "General",
+    "collected": "{{amount}} EGP raised",
+    "currency": "EGP",
+    "donate": "Donate Now"
+  },
+  "volunteerCard": {
+    "defaultTitle": "Volunteer Opportunity",
+    "open": "Open for Registration",
+    "closed": "Closed",
+    "applied": "Registered",
+    "locationUnknown": "Not specified",
+    "dateUnknown": "Date not specified",
+    "durationUnknown": "Duration not specified",
+    "seatsAvailable": "{{count}} seat available",
+    "volunteersRegistered": "{{count}} volunteer registered",
+    "hours": "{{count}} hours",
+    "cancelApply": "Cancel Registration",
+    "applyNow": "Volunteer Now"
+  },
+  "receipt": {
+    "title": "Donation Completed Successfully",
+    "subtitle": "Thank you for your generosity. Your donation has been received.",
+    "amount": "Donated Amount",
+    "transactionDetails": "Transaction Details",
+    "transactionId": "Transaction ID",
+    "dateTime": "Date & Time",
+    "campaignName": "Campaign Name",
+    "organization": "Beneficiary Organization",
+    "paymentMethod": "Payment Method",
+    "scanVerify": "Scan to Verify",
+    "verified": "Verified Receipt",
+    "downloadPdf": "Download PDF",
+    "share": "Share Receipt",
+    "close": "Close"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:alkhairplatform.runasp.net)",
+      "Bash(npm run *)",
+      "Bash(not exist *)",
+      "Bash(npx eslint *)",
+      "Bash(npx vite *)"
+    ]
+  }
+}
