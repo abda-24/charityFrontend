@@ -324,10 +324,13 @@ const Login = () => {
 
   /* ─── Google login ─── */
   const handleGoogleSuccess = useGoogleLogin({
+    scope: 'openid email profile',
     onSuccess: async (tokenResponse) => {
       setLoading(true);
+      // Prefer id_token (JWT) when openid scope is granted, fall back to access_token
+      const credential = tokenResponse.id_token ?? tokenResponse.access_token;
       try {
-        const data = await googleLogin(tokenResponse.access_token);
+        const data = await googleLogin(credential);
         notify.success(t('login.notify.loginSuccess'));
         navigate(homeForRole(data?.user?.role ?? data?.role));
       } catch {
@@ -343,7 +346,7 @@ const Login = () => {
             password: `GgUsr#${Math.random().toString(36).slice(-10)}`,
             role: ROLE_TO_NUMERIC[ROLES.USER],
           });
-          const data = await googleLogin(tokenResponse.access_token);
+          const data = await googleLogin(credential);
           notify.success(t('login.notify.googleRegisterSuccess'));
           navigate(homeForRole(data?.user?.role ?? ROLES.USER));
         } catch {

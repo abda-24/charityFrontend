@@ -38,9 +38,11 @@ const Header = () => {
 
   const NAV_SECTIONS = [
     { id: 'top', label: t('nav.home') },
-    { id: 'campaigns', label: t('nav.campaigns') },
     { id: 'impact', label: t('nav.impact') },
   ];
+
+  // All scrollable section IDs on the home page (superset of NAV_SECTIONS)
+  const ALL_SECTION_IDS = ['top', 'campaigns', 'impact'];
 
   const {
     confirmOpen: logoutConfirmOpen,
@@ -54,7 +56,7 @@ const Header = () => {
     const onScroll = () => {
       setScrolled(window.scrollY > 12);
       if (!isHome) return;
-      const ids = [...NAV_SECTIONS].reverse().map((s) => s.id);
+      const ids = [...ALL_SECTION_IDS].reverse();
       for (const id of ids) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= HEADER_H + 32) {
@@ -100,8 +102,12 @@ const Header = () => {
 
   const goToCampaigns = useCallback(() => {
     setMenuOpen(false);
-    navigate(PATHS.CAMPAIGNS);
-  }, [navigate]);
+    if (isHome) {
+      scrollToId('campaigns');
+    } else {
+      navigate(PATHS.CAMPAIGNS);
+    }
+  }, [isHome, navigate]);
 
   const goToAccount = useCallback(() => {
     setMenuOpen(false);
@@ -110,11 +116,18 @@ const Header = () => {
 
   const navBtnClass = (id) =>
     cn(
-      'px-4 py-2 rounded-lg font-semibold transition-all duration-200',
+      'relative px-4 py-2 rounded-lg font-semibold transition-all duration-200',
       isHome && activeSection === id
         ? 'text-primary bg-primary/10 font-bold'
         : 'text-on-surface-variant hover:text-primary hover:bg-primary/5',
     );
+
+  const campaignsBtnClass = cn(
+    'px-4 py-2 rounded-lg font-semibold transition-all duration-200',
+    pathname === PATHS.CAMPAIGNS || (isHome && activeSection === 'campaigns')
+      ? 'text-primary bg-primary/10 font-bold'
+      : 'text-on-surface-variant hover:text-primary hover:bg-primary/5',
+  );
 
   return (
     <header
@@ -154,12 +167,7 @@ const Header = () => {
           <li>
             <button
               onClick={goToCampaigns}
-              className={cn(
-                'px-4 py-2 rounded-lg font-semibold transition-all duration-200',
-                pathname === PATHS.CAMPAIGNS
-                  ? 'text-primary bg-primary/10 font-bold'
-                  : 'text-on-surface-variant hover:text-primary hover:bg-primary/5',
-              )}
+              className={campaignsBtnClass}
             >
               {t('nav.campaigns')}
             </button>
@@ -245,7 +253,7 @@ const Header = () => {
                   onClick={goToCampaigns}
                   className={cn(
                     'w-full text-start px-4 py-3 rounded-xl font-semibold transition-all duration-200',
-                    pathname === PATHS.CAMPAIGNS
+                    pathname === PATHS.CAMPAIGNS || (isHome && activeSection === 'campaigns')
                       ? 'text-primary bg-primary/10 font-bold'
                       : 'text-on-surface hover:bg-primary/5 hover:text-primary',
                   )}

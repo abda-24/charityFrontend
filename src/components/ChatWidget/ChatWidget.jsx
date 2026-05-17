@@ -8,7 +8,7 @@ import { PATHS } from '../../constants/routes';
 import ChatPanel from './ChatPanel';
 
 const FAB_CLASSES =
-  'fixed bottom-4 right-4 z-50 w-14 h-14 rounded-full bg-primary text-on-primary shadow-lg hover:shadow-xl flex items-center justify-center focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30';
+  'fixed bottom-6 end-6 z-40 w-14 h-14 rounded-full bg-primary text-on-primary shadow-lg hover:shadow-xl flex items-center justify-center focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30';
 
 const LaunchButton = ({ onClick, ariaLabel, title }) => {
   const { t } = useTranslation();
@@ -42,7 +42,7 @@ const LoginPrompt = ({ onClose, onLogin }) => {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 16, scale: 0.96 }}
       transition={{ duration: 0.22, ease: [0.4, 0, 0.2, 1] }}
-      className="fixed bottom-4 right-4 z-50 w-[min(320px,calc(100vw-2rem))] bg-surface border border-outline-variant/60 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+      className="fixed bottom-6 end-6 z-40 w-[min(360px,calc(100vw-2rem))] bg-surface border border-outline-variant/60 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
     >
       <header className="flex items-center gap-2 px-3 py-2.5 bg-primary text-on-primary shrink-0">
         <div className="w-9 h-9 rounded-full bg-on-primary/15 flex items-center justify-center shrink-0">

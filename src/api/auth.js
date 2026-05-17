@@ -40,5 +40,8 @@ export const resetPassword = ({ email, otpCode, newPassword }) =>
     NewPassword: newPassword,
   });
 
-export const googleLogin = (idToken) =>
-  apiClient.post('/api/Auth/google-login', { idToken });
+export const googleLogin = (credential) =>
+  apiClient.post('/api/Auth/google-login', {
+    idToken: credential,
+    accessToken: credential,
+  });

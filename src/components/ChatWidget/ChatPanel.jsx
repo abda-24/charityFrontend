@@ -84,7 +84,7 @@ const ChatPanel = ({
       exit={{ opacity: 0, y: 16, scale: 0.96 }}
       transition={{ duration: 0.22, ease: [0.4, 0, 0.2, 1] }}
       className={cn(
-        'fixed bottom-4 right-4 z-50',
+        'fixed bottom-6 end-6 z-40',
         'w-[min(380px,calc(100vw-2rem))]',
         'bg-surface border border-outline-variant/60 rounded-2xl shadow-2xl overflow-hidden',
         'flex flex-col',
