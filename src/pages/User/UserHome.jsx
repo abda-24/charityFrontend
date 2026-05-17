@@ -1,7 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
-import axios from 'axios';
+import apiClient from '../../api/client';
 import notify from '../../utils/notify';
 import { useAuth } from '../../hooks/useAuth';
+import { STORAGE_KEYS } from '../../constants/storage';
+import { decodeToken } from '../../utils/auth';
+import { resolveAvatarUrl } from '../../utils/userImage';
 import gamificationService from '../../services/gamification.service';
 import donationService from '../../services/donation.service';
 
@@ -44,24 +47,14 @@ const UserHome = () => {
       const formData = new FormData();
       formData.append('ProfileImage', file);
 
-      // Get token from auth context or local storage
-      const token = localStorage.getItem('token') || user?.token;
-      const baseUrl = import.meta.env.VITE_API_URL || 'https://alkhairplatform.runasp.net';
-
-      // API Call
-      await axios.put(`${baseUrl}/api/Users/profile`, formData, {
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'multipart/form-data',
-        },
+      await apiClient.put('/api/Users/profile', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
       });
 
-      // Save to localStorage as ultimate fallback to survive refreshes if API is buggy
-      // Use FileReader to store as base64 so it survives refreshes (blob urls die on refresh)
       const reader = new FileReader();
       reader.onloadend = () => {
          const base64data = reader.result;
-         localStorage.setItem('uploadedAvatar', base64data);
+         localStorage.setItem(STORAGE_KEYS.UPLOADED_AVATAR, base64data);
          if (updateUser) {
              updateUser({ profileImage: base64data });
          }
@@ -88,115 +81,60 @@ const UserHome = () => {
     const fetchData = async () => {
       setIsLoadingProfile(true);
       try {
-        const token = localStorage.getItem('token');
-        
+        const token = localStorage.getItem(STORAGE_KEYS.TOKEN);
+
         if (!token) {
-          console.error("No token found in local storage!");
           notify.error('عذراً، يجب تسجيل الدخول أولاً');
           window.location.href = '/login';
           return;
         }
 
-        const baseUrl = import.meta.env.VITE_API_URL || 'https://alkhairplatform.runasp.net';
-        
-        // --- FALLBACK INITIALIZATION ---
-        // Load data from localStorage immediately so the UI doesn't show "المستخدم" if the API fails
+        // Load cached data immediately so the UI doesn't flash empty state
         let localUser = {};
         try {
-           localUser = JSON.parse(localStorage.getItem('user') || '{}');
+           localUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.USER) || '{}');
         } catch {
            localUser = {};
         }
-        
-        // Decode JWT to extract name if the backend doesn't send it in the JSON body
-        let decodedName = null;
-        let decodedToken = null;
-        if (token) {
-           try {
-              const base64Url = token.split('.')[1];
-              const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-              const jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
-                  return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-              }).join(''));
-              decodedToken = JSON.parse(jsonPayload);
-              console.log("Decoded Token:", decodedToken);
-              
-              decodedName = decodedToken.name || 
-                            decodedToken.unique_name || 
-                            decodedToken.given_name || 
-                            decodedToken.FullName || 
-                            decodedToken['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
-           } catch(e) {
-              console.error("Error decoding token:", e);
-           }
-        }
-        
-        const defaultAvatar = "https://lh3.googleusercontent.com/aida-public/AB6AXuBD5WyS6tIhFLVrbT9pqdLADFWucXrbco3FlV-I2fyub2Qpndyw6-BvTPbsQCq-7Xzb_F3dDdPbfD8V-KbsrxzAMo3-IB2cCA2NOtZuDZSl7Q5CKWjzWm5XHiLO2rlb5YIcpgKZkfvoJQI3CZFxEnt3Es-5Bc3FIX7bFcTr97i6jeCyyXrHEZdYwnKSqXOC80VuA0C0rGfWkPTt3_eU3RGtjpUdXo0AOcEDLSiD-XG0bgteb70igYWhFrEPXviog79Rs1h1RT3-zPyh";
-        
-        // Check registeredName from local storage as the ultimate fallback
-        const registeredName = localStorage.getItem('registeredName');
-        
+
+        const decodedToken = decodeToken(token);
+        const decodedName = decodedToken?.name ||
+                            decodedToken?.unique_name ||
+                            decodedToken?.given_name ||
+                            decodedToken?.FullName ||
+                            decodedToken?.['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
+
+        const registeredName = localStorage.getItem(STORAGE_KEYS.REGISTERED_NAME);
+
         const localName = localUser.fullName || localUser.FullName || localUser.name || localUser.userName || decodedName || registeredName;
         if (localName) setFullName(localName);
-        
-        let localImage = localUser.profileImage || localUser.ProfileImage || localUser.profileImageUrl || localUser.profilePictureUrl || localUser.ProfilePictureUrl || localStorage.getItem('uploadedAvatar');
-        if (localImage === "null" || localImage === "undefined") localImage = null;
 
-        if (localImage) {
-           if (localImage.startsWith('/')) localImage = `${baseUrl}${localImage}`;
-           else if (!localImage.startsWith('http') && !localImage.startsWith('blob:') && !localImage.startsWith('data:')) localImage = `${baseUrl}/${localImage}`;
-           setProfileImage(localImage);
-        } else {
-           setProfileImage(defaultAvatar);
-        }
-        
-        // 1. Fetch exact profile using explicit GET request
+        const rawLocalImage = localUser.profileImage || localUser.ProfileImage || localUser.profileImageUrl || localUser.profilePictureUrl || localUser.ProfilePictureUrl || localStorage.getItem(STORAGE_KEYS.UPLOADED_AVATAR);
+        const localImage = resolveAvatarUrl(rawLocalImage !== 'null' && rawLocalImage !== 'undefined' ? rawLocalImage : null);
+        if (localImage) setProfileImage(localImage);
+
+        // 1. Fetch exact profile using the shared apiClient (handles auth + token refresh)
         try {
-          const profileRes = await axios.get(`${baseUrl}/api/Users/profile`, {
-            headers: {
-              'Authorization': `Bearer ${token}`
-            }
-          });
-          const data = profileRes.data;
-          console.log("Profile Data:", data);
-          
-          const payload = data.data || data;
-          
-          // API Name Extraction (Overrides local if exists)
-          const fetchedName = payload.fullName || payload.FullName || payload.name || payload.firstName || payload.userName || registeredName;
-          
-          if (fetchedName) {
-             setFullName(fetchedName);
-          }
-          
-          // API Image Extraction (Overrides local if exists)
-          // Backend serialises ApplicationUser.ProfilePictureUrl as `profilePictureUrl`
-          // (camelCase global). Older code only checked `profileImage*` shapes.
-          let fetchedImage = payload.profilePictureUrl || payload.ProfilePictureUrl || payload.profileImage || payload.ProfileImage || payload.profileImageUrl || payload.imageUrl || localStorage.getItem('uploadedAvatar');
-          if (fetchedImage === "null" || fetchedImage === "undefined") fetchedImage = null;
+          const profileRes = await apiClient.get('/api/Users/profile');
+          const payload = profileRes.data?.data || profileRes.data;
 
-          if (fetchedImage) {
-             if (fetchedImage.startsWith('/')) fetchedImage = `${baseUrl}${fetchedImage}`;
-             else if (!fetchedImage.startsWith('http') && !fetchedImage.startsWith('blob:') && !fetchedImage.startsWith('data:')) fetchedImage = `${baseUrl}/${fetchedImage}`;
-             setProfileImage(fetchedImage);
-          } else {
-             setProfileImage(defaultAvatar);
-          }
-          
-          // Sync with AuthContext to update the Sidebar instantly
+          const fetchedName = payload.fullName || payload.FullName || payload.name || payload.firstName || payload.userName || registeredName;
+          if (fetchedName) setFullName(fetchedName);
+
+          // Backend serialises as `profilePictureUrl` (camelCase global)
+          const rawFetched = payload.profilePictureUrl || payload.ProfilePictureUrl || payload.profileImage || payload.ProfileImage || payload.profileImageUrl || payload.imageUrl || localStorage.getItem(STORAGE_KEYS.UPLOADED_AVATAR);
+          const fetchedImage = resolveAvatarUrl(rawFetched !== 'null' && rawFetched !== 'undefined' ? rawFetched : null);
+          if (fetchedImage) setProfileImage(fetchedImage);
+
           if (updateUser) {
              updateUser({
                 fullName: fetchedName || localName,
                 profileImage: fetchedImage || localImage
              });
           }
-          
-          // payload is also used implicitly by updateUser above; intentional no-op.
         } catch (profileError) {
-          console.error('Error fetching user profile explicitly:', profileError);
           if (profileError?.response?.status === 401) {
-             localStorage.removeItem('token');
-             localStorage.removeItem('user');
+             Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
              notify.error('الجلسة غير صالحة، يرجى تسجيل الدخول مرة أخرى');
              window.location.href = '/login';
           }
